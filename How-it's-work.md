@@ -145,6 +145,8 @@ Control the return on the balance of three coins.
 
 #### Simulate mode
 
+#### Visual compare sessions snapshot
+
 ### Deposit and withdraw assets on active strategy
 It is better to change the assets amount for the strategy when it has completed the cycle and stopped. However,
 subject to the following conditions and restrictions and some luck, you can do this on a running strategy.
