@@ -89,7 +89,7 @@ You must set pair name in three places the same (yes, it is crooked, but so far)
 
 >For 'Demo - Binance' and BTC/USDT trade pair it will be cli_0_BTCUSDT.py
 
-* the name of pane in <a href="#tmux">Tmux terminal window</a> must match too, see explanation in the relevant section
+* the name of pane in [Tmux terminal window](https://github.com/DogsTailFarmer/martin-binance/wiki/Terminal-Tmux-(useful-tips)) must match too, see explanation in the relevant section
 
 For stop strategy use Ctrl-C and/or Telegram control function
 
