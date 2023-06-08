@@ -149,3 +149,14 @@ Strategy is started.
 
 #### Setting trade pair
 The selection of the pair is determined by the window of the terminal in which the strategy is launched.
+
+### Add new exchange account (STANDALONE mode)
+<p id="add-new-exchange-account"></p>
+Adding an account is in two parts
+
+* For server, it is ```/home/ubuntu/.MartinBinance/config/exch_srv_cfg.toml```,
+where you place API key and *account name*
+* For client, it's ```/home/ubuntu/.MartinBinance/config/ms_cfg.toml```,
+where you add *account name* into exchange list and setup Telegram parameters
+
+The *account name* _must_ be identically for server and client configs.
