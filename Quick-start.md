@@ -1,7 +1,8 @@
-
 For *STANDALONE* mode you can use both - pip and Docker deployment schemas, as you choice.
 
 For *margin* mode - pip only.
+
+### Prepare
 
 For test purpose in *STANDALONE* mode create API key pair:
 * Log in at [Binance Spot Test Network](https://testnet.binance.vision/)
