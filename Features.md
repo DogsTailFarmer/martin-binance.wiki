@@ -1,0 +1,22 @@
+* <a href="#assets-management">Assets management</a> capabilities added from 1.2.10 (for STANDALONE mode)
+* From 1.2.9-8 you can withdraw and deposit assets on active strategy with auto correction depo and initial assets
+control values
+* Create grid and take profit orders
+* Logarithm price option for grid orders (customizable)
+* Reverse algo if all grid orders are filling
+* Calculation of the price overlap for the Reverse cycle for the profitable completion of the previous cycle
+* Use Average Directional Index indicator for best time starting Reverse cycle
+* Calculation of separate MAKER and TAKER fee
+* Shift grid orders (customizable) if the price is go way (before take profit placed)
+* Adapted size of the first order depending on the exchange's limitations
+* Fractional creation of grid for increase productivity (customizable)
+* Adaptive overlap price for grid on current market conditions (customizable) based on Bollinger Band
+* Update grid orders if market conditions change
+* Adaptive profit setting on current market conditions (customizable) based on Bollinger Band
+* Adaptive grid orders quantity for initial and Reverse cycle
+* Stable operation in pump/dump conditions
+* Process partial execution of orders with large amounts of funds
+* Save funding change, cycle parameter and result in sqlite3 .db for external analytics
+* Telegram notification
+* External control from Telegram bot
+* Restore state after restart strategy
