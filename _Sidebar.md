@@ -28,6 +28,5 @@
     * [Consolidated asset valuation](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#consolidated-asset-valuation)
     * [Asset management](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#asset-management)
     * [Recovery after any reason crash, restart etc.](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#recovery-after-any-reason-crash-restart-etc)
-+ []()
-    * []()
-        - []()
++ [For developers](https://github.com/DogsTailFarmer/martin-binance/wiki/For-developers)
+    * [Known issue](https://github.com/DogsTailFarmer/martin-binance/wiki/For-developers#known-issue)
