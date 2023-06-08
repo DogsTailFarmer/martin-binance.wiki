@@ -8,7 +8,7 @@ Starting with version 1.1.0 the project was transformed into two parts:
 * This package, a ready-to-use trading strategy that also can be used as a template for implementing your own ideas.
 
 The system has two modes:
-* STANDALONE, for free unlimited trading on crypto exchanges SPOT market.
+* STANDALONE, for free unlimited trading on crypto exchanges SPOT market (Binance, Bitfinex, Huobi, OKX,).
 * python_strategy modules can be used as plug-in trading strategy for multi-exchange terminal
 [margin.de](https://margin.de), now you can try its free unlimited trading capabilities.
 
