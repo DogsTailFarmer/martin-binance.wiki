@@ -96,7 +96,7 @@ For stop strategy use Ctrl-C and/or Telegram control function
 ### MARGIN mode
 *For different OS paths will be different, this example for Ubuntu*
 
-* Install [margin](https://margin.de/download/) to the ```~/opt/margin/```
+* Install [margin](https://margin.de/download.html) to the ```~/opt/margin/```
 
 Change dir to the ```~/opt/margin/resources/python/lib/python3.7/site-packages/``` and install martin-binance there:
 ```console
