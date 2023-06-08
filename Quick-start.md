@@ -134,7 +134,7 @@ site-packages/martin_binance/__init__.py
 The structure of the working directory will be created and the necessary files will be copied. On __init__ output
 you can find location.
 
-* Create Telegram bot as described above and specify the data in ```ms_cfg.toml```
+* Create [Telegram bot](https://github.com/DogsTailFarmer/martin-binance/wiki/Quick-start#create-telegram-bot) as described above and specify the data in ```ms_cfg.toml```
 ***
 * Start margin in Demo mode
 * Add currency pair BTC/USDT
