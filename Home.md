@@ -1,1 +1,3 @@
-Welcome to the martin-binance wiki!
+## Wiki under contraction!
+
+doc will be updated soon
