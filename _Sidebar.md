@@ -7,3 +7,4 @@
     * [STANDALONE mode from PIP](https://github.com/DogsTailFarmer/martin-binance/wiki/Quick-start#install-from-pip)
     * [Setting trade pair](https://github.com/DogsTailFarmer/martin-binance/wiki/Quick-start#setting-trade-pair)
     * [MARGIN mode](https://github.com/DogsTailFarmer/martin-binance/wiki/Quick-start#margin-mode)
+    * [Add new exchange account (STANDALONE mode)](https://github.com/DogsTailFarmer/martin-binance/wiki/Quick-start#add-new-exchange-account-standalone-mode)
