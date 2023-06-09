@@ -1,8 +1,13 @@
-Прекрасная возможность быстро и проверить, как изменение параметров влияет на результат.
+A great opportunity to quickly and safely check how changing parameters affects the result.
 
+### Concept
 
-#### Collect mode
+### Limitations
 
-#### Simulate mode
+### Collect mode
 
-#### Visual comparison of session shots
+### Simulate mode
+
+### Visual comparison of session shots
+
+### Parameters optimization
