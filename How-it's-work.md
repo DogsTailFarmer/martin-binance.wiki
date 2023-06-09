@@ -145,7 +145,7 @@ Control the return on the balance of three coins.
 
 #### Simulate mode
 
-#### Visual compare sessions snapshot
+#### Visual comparison of session shots
 
 ### Deposit and withdraw assets on active strategy
 It is better to change the assets amount for the strategy when it has completed the cycle and stopped. However,
