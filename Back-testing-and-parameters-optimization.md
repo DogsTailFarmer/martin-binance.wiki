@@ -5,24 +5,45 @@ Modified Martingale strategy responds to market signals, constantly adjusting to
 The reaction depends on:
 1. Specified limits of parameters change
 2. System status at a given time
-3. Incoming data:
+3. Incoming data from exchange:
     * market data stream
     * user data stream
 4. Time scale, some process have fixed or parametric time delay
 
-For high-quality simulation and obtaining a repeatable result, all of the above matters. 
+For quality simulation and obtaining a repeatable result, all of the above matters. 
 
 The following solutions have been implemented for these items:
 
 1. This is the subject of research and optimization, with identical parameters, the strategy gives the same result
 2. Data collection and training sessions start from a zero state. The ability to start from any saved state is being studied
-3. * market data -
-
-
+3. Exchange data emulator
+    * market data - during the TC (Trade & Collect) session, the required set of data streams is stored
+    * user data - developed an exchange emulator that reliably reproduces basic functions, such as placing and executing orders and updating the accounting balance
+4. Playback of the data stream is accelerated n times, the "local time generator" is synchronized with this stream, all internal processes of the system are synchronously accelerated
 
 ### Limitations
+* Only the main functions of the exchange are emulated, except for the above ones, time delays when placing orders are taken into account.
+However, this is a simple model that does not implement partial order fulfillment, market liquidity, slippage, the impact of own orders on the order book, etc.
+It should be taken into account that market conditions are changing in real time and super productive parameters in the past period may not be so effective in the future.
+
+* Use Trade & Collect mode on product system with caution. The accumulation of streaming data requires additional memory. There is a safety mechanism - if the amount of free memory in the system becomes less than 30%, data from the memory is uploaded to the file and the memory occupied for this process is freed.
 
 ### Collect mode
+New parameter group added to configuration file:
+
+```
+# Backtest mode parameters
+ex.MODE = 'TC'  # 'T' - Trade, 'TC' - Trade and Collect, 'S' - Simulate
+ex.SAVE_DS = True  # Save session result data (ticker, orders) for compare
+```
+Use `ex.MODE = 'TC'` for collect WS stream data for next back-testing. You can use this mode for both - "paper" and real trading. As result, after stop strategy new file structure was created:
+
+![image](https://github.com/DogsTailFarmer/martin-binance/assets/77513676/685f9e27-b46c-4be7-abdf-a996cca16e42)
+
+Where:
+* `back_test/binance_ETHBUSD/raw` - saved WS data for later back-testing
+* `back_test/binance_ETHBUSD/snapshot` - snapshot of the current session, containing the order history, separately buy/sell and ticker
+* `back_test/binance_ETHBUSD/cli_7_ETHBUSD.py` - copy of session parameters
 
 ### Simulate mode
 
