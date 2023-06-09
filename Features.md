@@ -1,3 +1,4 @@
+* From 1.3.0 [Back testing and parameters optimization](https://github.com/DogsTailFarmer/martin-binance/wiki/Back-testing-and-parameters-optimization)
 * [Assets management](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#asset-management) capabilities added from 1.2.10 (for STANDALONE mode)
 * From 1.2.9-8 you can withdraw and deposit assets on active strategy with auto correction depo and initial assets
 control values
