@@ -82,4 +82,23 @@ Run `martin_binance/backtest/VCoSEL.py`. Select path for sessions snapshot for c
 View result at `http://127.0.0.1:8050/`
 
 ### Parameters optimization
+To find the optimal trading parameters, the framework [optuna](https://optuna.org/) is used.
 
+Look at the file `martin_binance/backtest/OoTSP.py`. Here the parameters for optimization and the limits of their change are set.
+```
+def objective(trial):
+    params = {
+        'GRID_MAX_COUNT': trial.suggest_int('GRID_MAX_COUNT', 3, 5),
+        'PRICE_SHIFT': trial.suggest_float('PRICE_SHIFT', 0, 0.05, step=0.01),
+        'PROFIT': trial.suggest_float('PROFIT', 0.05, 0.15, step=0.05),
+        'PROFIT_MAX': trial.suggest_float('PROFIT_MAX', 0.25, 1.0, step=0.05),
+        'OVER_PRICE': trial.suggest_float('OVER_PRICE', 0.1, 1, step=0.1),
+        'ORDER_Q': trial.suggest_int('ORDER_Q', 6, 12),
+        'MARTIN': trial.suggest_float('MARTIN', 5, 15, step=1),
+        'SHIFT_GRID_DELAY': trial.suggest_int('SHIFT_GRID_DELAY', 10, 60, step=5),
+        'KBB': trial.suggest_float('KBB', 1, 5, step=0.5),
+        'LINEAR_GRID_K': trial.suggest_int('LINEAR_GRID_K', 0, 100, step=10),
+    }
+    return try_trade(**params)
+```
+Just run the `martin_binance/backtest/OoTSP.py`
