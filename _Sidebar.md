@@ -24,7 +24,7 @@
     * [Back-testing](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work/#back-testing)
         - [Collect mode](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work/#collect-mode)
         - [Simulate mode](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work/#simulate-mode)
-        - [Visual compare sessions snapshot](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work/#visual-compare-sessions-snapshot)
+        - [Visual comparison of session shots](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#visual-comparison-of-session-shots)
     * [Deposit and withdraw assets on active strategy](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#deposit-and-withdraw-assets-on-active-strategy)
     * [Telegram notification](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#telegram-notification)
     * [Telegram control](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#telegram-control)
