@@ -56,8 +56,20 @@ Take saved `back_test/binance_ETHBUSD/cli_7_ETHBUSD.py`, set `ex.MODE = 'S'` and
 
 For the first time, do not change the trading parameters, so you can make sure that the result is reliably obtained. For comparison you can use [visual method](https://github.com/DogsTailFarmer/martin-binance/wiki/Back-testing-and-parameters-optimization#visual-comparison-of-session-shots)
 
+The trading simulation will start without further confirmation. A real connection to the exchange will be used to obtain initial data to initialize the strategy. _**In this mode, real orders are not sent to the exchange.**_
 
-
+After ending of data set, common result wold be displayed:
+```
+Backtest candles *** 15m *** timeSeries ended
+Backtest candles *** 1h *** timeSeries ended
+Backtest candles *** 1m *** timeSeries ended
+20:02:09.606230 Backtest *** ticker *** timeSeries ended
+Original time: 0:08:56.241000, test time: 0:00:01.817368, x = 295.06
+Session data saved to: /home/ubuntu/.MartinBinance/back_test/binance_ETHBUSD_0609-20:02:41
+Session profit: 0E-7, free: 0.0183900, total: 0.01839
+20:02:09.615905 Got signal for exit
+```
+And session data snapshot can be found at the specified location.
 
 ### Visual comparison of session shots
 
