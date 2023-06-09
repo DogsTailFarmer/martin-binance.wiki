@@ -19,7 +19,7 @@ The following solutions have been implemented for these items:
 3. Exchange data emulator
     * market data - during the TC (Trade & Collect) session, the required set of data streams is stored
     * user data - developed an exchange emulator that reliably reproduces basic functions, such as placing and executing orders and updating the accounting balance
-4. Playback of the data stream is accelerated n times, the "local time generator" is synchronized with this stream, all internal processes of the system are synchronously accelerated
+4. Playback of the data stream is accelerated xN times, the "local time generator" is synchronized with this stream, all internal processes of the system are synchronously accelerated
 
 ### Limitations
 * Only the main functions of the exchange are emulated, except for the above ones, time delays when placing orders are taken into account.
@@ -36,7 +36,7 @@ New parameter group added to configuration file:
 ex.MODE = 'TC'  # 'T' - Trade, 'TC' - Trade and Collect, 'S' - Simulate
 ex.SAVE_DS = True  # Save session result data (ticker, orders) for compare
 ```
-Use `ex.MODE = 'TC'` for collect WS stream data for next back-testing. You can use this mode for both - "paper" and real trading. As result, after stop strategy new file structure was created:
+Use `ex.MODE = 'TC'` for collect WS stream data for later back-testing. You can use this mode for both - "paper" and real trading. As result, after stop strategy new file structure was created:
 
 ![image](https://github.com/DogsTailFarmer/martin-binance/assets/77513676/685f9e27-b46c-4be7-abdf-a996cca16e42)
 
@@ -74,5 +74,12 @@ And session data snapshot can be found at the specified location.
 By changing the trading parameters, you can get a different result. It's not very productive, but it's quite entertaining. For efficient parameter matching, use [Parameters optimization](https://github.com/DogsTailFarmer/martin-binance/wiki/Back-testing-and-parameters-optimization#parameters-optimization) solution.
 
 ### Visual comparison of session shots
+Run `martin_binance/backtest/VCoSEL.py`. Select path for sessions snapshot for compare:
+
+* snapshot of the original session `back_test/binance_ETHBUSD/snapshot/`
+* snapshot of testing session `back_test/binance_ETHBUSD_mmdd-HH:MM/`
+
+View result at `http://127.0.0.1:8050/`
 
 ### Parameters optimization
+
