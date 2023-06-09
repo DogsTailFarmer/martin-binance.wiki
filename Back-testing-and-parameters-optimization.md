@@ -12,6 +12,11 @@ The reaction depends on:
 
 For high-quality simulation and obtaining a repeatable result, all of the above matters. 
 
+The following solutions have been implemented for these items:
+
+1. This is the subject of research and optimization, with identical parameters, the strategy gives the same result
+2. Data collection and training sessions start from a zero state. The ability to start from any saved state is being studied
+3. * market data -
 
 
 
