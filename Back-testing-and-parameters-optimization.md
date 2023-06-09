@@ -44,8 +44,20 @@ Where:
 * `back_test/binance_ETHBUSD/raw` - saved WS data for later back-testing
 * `back_test/binance_ETHBUSD/snapshot` - snapshot of the current session, containing the order history, separately buy/sell and ticker
 * `back_test/binance_ETHBUSD/cli_7_ETHBUSD.py` - copy of session parameters
+* `back_test/binance_ETHBUSD_mmdd-HH:MM.zip` - archive with unloaded portion of session data
+
+The data is uploaded to the archive by an event that occurs earlier:
+* stop strategy by command
+* recording time exceeded, set by parameter `SAVE_PERIOD = 1 * 60 * 60  # sec, timetable for save data portion`. Default value 1h.
+* free memory in the system has become less than 30%
 
 ### Simulate mode
+Take saved `back_test/binance_ETHBUSD/cli_7_ETHBUSD.py`, set `ex.MODE = 'S'` and start it.
+
+For the first time, do not change the trading parameters, so you can make sure that the result is reliably obtained. For comparison you can use [visual method](https://github.com/DogsTailFarmer/martin-binance/wiki/Back-testing-and-parameters-optimization#visual-comparison-of-session-shots)
+
+
+
 
 ### Visual comparison of session shots
 
