@@ -71,7 +71,7 @@ Session profit: 0E-7, free: 0.0183900, total: 0.01839
 ```
 And session data snapshot can be found at the specified location.
 
-By changing the trading parameters, you can get a different result. It's not very productive, but it's quite entertaining. For efficient parameter matching, use [Parameters optimization](By changing the trading parameters, you can get a different result. It's not very productive, but it's quite entertaining. For efficient parameter matching, use) solution.
+By changing the trading parameters, you can get a different result. It's not very productive, but it's quite entertaining. For efficient parameter matching, use [Parameters optimization](https://github.com/DogsTailFarmer/martin-binance/wiki/Back-testing-and-parameters-optimization#parameters-optimization) solution.
 
 ### Visual comparison of session shots
 
