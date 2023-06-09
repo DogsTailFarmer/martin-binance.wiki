@@ -1,1 +1,1 @@
-You can ask any questions about strategy in [**discussions**](https://github.com/DogsTailFarmer/martin-binance/discussions) section. 
+You can ask any questions about strategy in [**discussions**](https://github.com/DogsTailFarmer/martin-binance/discussions) section. Create [issue](https://github.com/DogsTailFarmer/martin-binance/issues/new/choose) if you have trouble or suggestions for development.
