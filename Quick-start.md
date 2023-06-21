@@ -14,7 +14,43 @@ For test purpose in *STANDALONE* mode create API key pair:
 * Register [Telegram bot](https://t.me/BotFather)
 * Get token
 * Find channel_id. Just start [IDBot](https://t.me/username_to_id_bot) and get channel_id
-* After next step specify this data into ```/home/ubuntu/.MartinBinance/config/ms_cfg.toml``` for 'Demo - Binance', 0
+* After create environment specify this data into ```/home/ubuntu/.MartinBinance/config/ms_cfg.toml``` for 'Demo - Binance', 0
+
+### Install from pip
+
+```console
+pip install martin-binance
+```
+After first install run:
+```console
+exchanges-wrapper-init
+```
+then
+```console
+martin-binance-init
+```
+The structure of the working directory will be created and the necessary files will be copied. On __init__ output
+you can find location.
+
+#### Start server
+* Specify api_key and api_secret in ```/home/ubuntu/.MartinBinance/config/exch_srv_cfg.toml```
+* Run in terminal window
+```console
+exchanges-wrapper-srv
+```
+
+#### Start client
+* Run in other terminal window
+```console
+/home/ubuntu/.MartinBinance/cli_0_BTCUSDT.py
+```
+
+Strategy is started.
+
+For upgrade to latest versions use:
+```console
+pip install -U martin-binance
+```
 
 ### Docker
 * Install and run [exchanges-wrapper](https://github.com/DogsTailFarmer/exchanges-wrapper#get-started) server.
@@ -49,37 +85,6 @@ The last '1' it is parameter for silent restart with restore operational status.
 ```.MartinBinance/cli_0_BTCUSDT.py``` where trading parameters must be setting.
 
 For auto update running containers recommended use [Watchtower](https://github.com/containrrr/watchtower/)
-
-### Install from pip
-
-```console
-pip install martin-binance
-```
-After first install find where pip installs packages, often it's ```/home/ubuntu/.local/lib/python3.10/site-packages```
-and run:
-```console
-exchanges_wrapper/__init__.py
-```
-then
-```console
-martin_binance/__init__.py
-```
-The structure of the working directory will be created and the necessary files will be copied. On __init__ output
-you can find location.
-
-#### Start server
-* Specify api_key and api_secret in ```/home/ubuntu/.MartinBinance/config/exch_srv_cfg.toml```
-* Run ```exchanges_wrapper/exch_srv.py``` in terminal window.
-
-#### Start client
-* Run ```/home/ubuntu/.MartinBinance/cli_0_BTCUSDT.py``` in other terminal window.
-
-Strategy is started.
-
-For upgrade to latest versions use:
-```console
-pip install -U martin-binance
-```
 
 #### Setting trade pair
 You must set pair name in three places the same (yes, it is crooked, but so far):
@@ -129,10 +134,9 @@ if margin installed in that place or find it yourself
 ***
 After first install run
 ```
-site-packages/martin_binance/__init__.py
+martin-binance-init
 ```
-The structure of the working directory will be created and the necessary files will be copied. On __init__ output
-you can find location.
+The structure of the working directory will be created and the necessary files will be copied. On init output you can find location.
 
 * Create [Telegram bot](https://github.com/DogsTailFarmer/martin-binance/wiki/Quick-start#create-telegram-bot) as described above and specify the data in ```ms_cfg.toml```
 ***
