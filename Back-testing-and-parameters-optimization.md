@@ -14,7 +14,7 @@ For quality simulation and obtaining a repeatable result, all of the above matte
 
 The following solutions have been implemented for these items:
 
-1. This is the subject of research and optimization, with identical parameters, the strategy gives the same result
+1. This is the subject of research and optimization, with identical parameters, the strategy gives the same result in back testing mode
 2. Data collection and training sessions start from a zero state. The ability to start from any saved state is being studied
 3. Exchange data emulator
     * market data - during the TC (Trade & Collect) session, the required set of data streams is stored
@@ -33,12 +33,18 @@ New parameter group added to configuration file:
 
 ```
 # Backtest mode parameters
-ex.MODE = 'TC'  # 'T' - Trade, 'TC' - Trade and Collect, 'S' - Simulate
+ex.MODE = 'T'  # 'T' - Trade, 'TC' - Trade and Collect, 'S' - Simulate
 ex.SAVE_DS = True  # Save session result data (ticker, orders) for compare
+ex.SAVE_PERIOD = 24 * 60 * 60  # sec, timetable for save data portion, but memory limitation consider also matter
+ex.SAVED_STATE = False  # Use saved state for backtesing
 ```
-Use `ex.MODE = 'TC'` for collect WS stream data for later back-testing. You can use this mode for both - "paper" and real trading. As result, after stop strategy new file structure was created:
+Use `ex.MODE = 'TC'` for collect WS stream data for later back-testing. You can use this mode for both - "paper" and real trading.
 
-![image](https://github.com/DogsTailFarmer/martin-binance/assets/77513676/685f9e27-b46c-4be7-abdf-a996cca16e42)
+Set ```ex.SAVED_STATE = True``` if you want optimize started strategy.
+
+As result, after stop strategy new file structure was created:
+
+![image](https://github.com/DogsTailFarmer/martin-binance/assets/77513676/35ff07a8-6852-4473-a6d1-13665118b823)
 
 Where:
 * `back_test/binance_ETHBUSD/raw` - saved WS data for later back-testing
