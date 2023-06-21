@@ -144,4 +144,4 @@ Evaluate parameter importance based on completed trials in the given study:
 ('MARTIN', 0.028571428571424022)
 Study instance saved to sqlite:////home/ubuntu/.MartinBinance/back_test/okx_OKBUSDC/okx_OKBUSDC.db for later use
 ```
-If you have not GUI on production instance, you can copy `Study instance ~/.MartinBinance/back_test/okx_OKBUSDC/okx_OKBUSDC.db` to GUI environment for for the study. Use mode _"Plot from saved"_ and read [optuna](https://optuna.readthedocs.io/en/stable/tutorial/10_key_features/005_visualization.html#visualization) docs.
+If you have not GUI on production instance, you can copy `Study instance ~/.MartinBinance/back_test/okx_OKBUSDC/okx_OKBUSDC.db` to GUI environment for the study. Use mode _"Plot from saved"_ and read [optuna](https://optuna.readthedocs.io/en/stable/tutorial/10_key_features/005_visualization.html#visualization) docs.
