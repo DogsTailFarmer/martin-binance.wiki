@@ -1,4 +1,4 @@
-Create a grid of increasing volume orders and when they perform creation of one take profit order in the opposite direction.
+Create a grid of increasing volume LIMIT orders and when they perform creation of one take profit order in the opposite direction.
 Its volume is equal to the sum of the executed grid orders, and the price compensates the fee and provides the specified profit.
 
 ![](https://user-images.githubusercontent.com/77513676/191544694-21f28b6f-9d6c-4258-b686-c29653dc9c77.png)
