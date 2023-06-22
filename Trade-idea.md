@@ -14,6 +14,9 @@ In the first case the entire grid executed therefore we close the previous cycle
 In second case executing part of the grid orders, and the filling take profit order increase the depo in the second coin.
 It reduces the necessary price overlap and sooner or later first variant comes true.
 
+The second important property of the reverse cycle is that in the process of work, free funds are accumulated that can be withdrawn.
+More about it there: [Some explanations for operating modes](https://github.com/DogsTailFarmer/martin-binance/discussions/45#discussion-4777081)
+
 This allows you to increase the initial deposit using price fluctuations in any trend,
 and makes this strategy really break even. Unless you trade scam shitcoin.
 
