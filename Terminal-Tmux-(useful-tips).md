@@ -46,7 +46,6 @@ which start in this pane. For example cli_1_BTCUSDT.py must be started in pane w
 tmux new-session -s Trade
 ~~~
 * Rename pane 0: Ctrl+B + , srv Enter
-* Change dir to the ```~/.local/lib/python3.8/site-packages/exchanges_wrapper```
 * Create new pane: Ctrl+B c
 * Rename pane 1: Ctrl+B + , 0-BTC/USDT Enter
 * Change dir to the ```~/.MartinBinance```
@@ -57,14 +56,14 @@ tmux attach
 ~~~
 You must see the same window as before reboot:
 
-<p align="center"><img src="https://git.io/JDIix"></p>
+![image](https://github.com/DogsTailFarmer/martin-binance/assets/77513676/0da391e5-0098-4a11-8273-1788156b58ad)
 
-For each pane appropriate dir must be selected.
+For each client pane appropriate dir `~./MartinBinance` must be selected.
 
 * Find /service/relaunch.service, edit your path and install it under systemctl.
 * Run in the pane 0:srv server script:
 ~~~
-./exch_srv.py
+exchanges-wrapper-srv
 ~~~
 * Run in the pane 1:0-BTC/USDT trade strategy script:
 ~~~
