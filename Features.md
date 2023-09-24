@@ -12,7 +12,8 @@ control values
 * Adapted size of the first order depending on the exchange's limitations
 * Fractional creation of grid for increase productivity (customizable)
 * Adaptive overlap price for grid on current market conditions (customizable) based on Bollinger Band
-* Update grid orders if market conditions change
+* Update grid orders if market conditions change, from 1.3.7 also for Reverse cycle
+* Update TP order every 15 minute
 * Adaptive profit setting on current market conditions (customizable) based on Bollinger Band
 * Adaptive grid orders quantity for initial and Reverse cycle
 * Stable operation in pump/dump conditions
