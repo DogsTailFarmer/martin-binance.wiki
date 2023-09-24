@@ -89,6 +89,8 @@ which reduces the necessary price overlap for the profitable completion of the o
 In order for the algorithm not to work for itself in reverse mode, only half part of the earned profit is reinvested.
 Every odd Reverse cycle increase depo, every even - increase Free assets, which can be withdrawal
 
+To boost trade in case of low market volatility: TP order is updated once every 15 minutes, and in Reverse cycle grid update once an hour.
+
 ### Grid only
 You can buy/sell asset with grid options at the best price at the moment.
 Grid parameters are calculated as usual, except the grid shift price threshold, which is calculated on
