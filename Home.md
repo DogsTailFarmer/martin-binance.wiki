@@ -4,12 +4,9 @@
 
 Starting with version 1.1.0 the project was transformed into two parts:
 * Crypto exchanges API/WSS async wrapper with gRPC powered server [exchanges-wrapper](https://github.com/DogsTailFarmer/exchanges-wrapper)
-* This package, a ready-to-use trading strategy that also can be used as a template for implementing your own ideas.
-
-The system has two modes:
-* STANDALONE, for free unlimited trading on crypto exchanges SPOT market (Binance, Bitfinex, Huobi, OKX,).
-* python_strategy modules can be used as plug-in trading strategy for multi-exchange terminal
-[margin.de](https://margin.de), now you can try its free unlimited trading capabilities.
+* This package, for free unlimited trading on crypto exchanges SPOT market (Binance, Bitfinex, Huobi, OKX, Bybit,). It is ready-to-use trading strategy that also can be used as a template for implementing your own ideas.
+* If you have Python strategy modules developed for multi-exchange terminal [margin.de](https://margin.de), you can use it
+ as executable module *as is*
 
 Strategy logic realized at executor.py and trading parameters settings in the cli_X_AAABBB.py (cli_0_BTCUSDT.py)
 
