@@ -1,14 +1,12 @@
-For *STANDALONE* mode you can use both - pip and Docker deployment schemas, as you choice.
-
-For *margin* mode - pip only.
+You can use both - PIP and Docker deployment schemas, as you choice.
 
 ### Prepare
 
-For test purpose in *STANDALONE* mode create API key pair:
+For test purpose create API key pair:
 * Log in at [Binance Spot Test Network](https://testnet.binance.vision/)
 * Create API Key
 
-*You can test strategy on Binance, OKX and Bitfinex exchanges, where realized "paper trade mode"*
+*You can test strategy on Binance, OKX, Bitfinex and Bybit exchanges, where realized "paper trade mode"*
 
 #### Create Telegram bot
 * Register [Telegram bot](https://t.me/BotFather)
