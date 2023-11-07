@@ -35,4 +35,3 @@
     * [Visual comparison of session shots](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#visual-comparison-of-session-shots)
     * [Parameters optimization](https://github.com/DogsTailFarmer/martin-binance/wiki/Back-testing-and-parameters-optimization#parameters-optimization)
 + [For developers](https://github.com/DogsTailFarmer/martin-binance/wiki/For-developers)
-    * [Known issue](https://github.com/DogsTailFarmer/martin-binance/wiki/For-developers#known-issue)
