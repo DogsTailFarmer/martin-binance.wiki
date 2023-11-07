@@ -183,8 +183,6 @@ All data collected into ```funds_rate.db```
 
 Cycle time, yield, funds, initial cycle parameters, all this for all pairs and exchanges where this bot launched.
 
-In STANDALONE mode for Binance also collected all balances for all assets in trading account. 
-
 It Sqlite3 db with very simple structure, in table t_funds each row is the result of one
 cycle with parameters and result.
 
