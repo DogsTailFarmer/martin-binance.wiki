@@ -231,22 +231,6 @@ Also need change into exchanges-wrapper server config file, see
 
 
 ### Recovery after any reason crash, restart etc.
-#### STANDALONE mode
 * Auto for Network failure, exchange timeout etc. 
 * Auto recovery after restart with full implemented Tmux install (Linux only)
 * For manual restart with save order and load last state run ```./cli_X_AAABBB.py 1```
-
-#### margin mode
-* Network failure, timeout etc.
-
-This is margin layer does, and it's work good. No additional action from user needed.
-
-* Hard restart.
-
-Margin periodically, every two seconds, save strategy state, and after restart place strategy in suspend state.
-Strategy check if some order filled out during inactivity and recalculate state for normal operation. You need
-manual unsuspected strategy for further work.
-
-This will work well if, at the time of interruption, the strategy was in a stable state and there were
-not pending actions to place/remove orders. Processing such situations requires research,
-and I am not sure that it is necessary.
