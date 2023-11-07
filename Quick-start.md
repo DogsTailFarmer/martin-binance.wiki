@@ -98,63 +98,7 @@ You must set pair name in three places the same (yes, it is crooked, but so far)
 
 For stop strategy use Ctrl-C and/or Telegram control function
 
-### MARGIN mode
-*For different OS paths will be different, this example for Ubuntu*
-
-* Install [margin](https://margin.de/download.html) to the ```~/opt/margin/```
-
-Change dir to the ```~/opt/margin/resources/python/lib/python3.7/site-packages/``` and install martin-binance there:
-```console
-pip install --no-cache-dir -t . -U --ignore-requires-python --no-deps martin-binance
-```
-The margin terminal uses its own assembly Python3.7 which does not have some packages necessary for the strategy
-to work. They need to be installed.
-
-For Ubuntu (Linux):
-```console
-pip install --no-cache-dir -t . -U --ignore-requires-python --no-deps -r ./martin_binance/margin/margin_req.txt
-```
-*For Ubuntu (Linux) also check if exist file*
-```~/opt/margin/resources/python/lib/python3.7/lib-dynload/_sqlite3.cpython-37m-x86_64-linux-gnu.so```
-and if not, copy it from ```martin_binance/margin/_sqlite3.cpython-37m-x86_64-linux-gnu.so```
-
-For Windows:
-```console
-pip install -U wheel
-```
-```console
-pip install -U setuptools
-```
-```console
-pip install --use-pep517 --no-cache-dir -t . -U --ignore-requires-python --no-deps -r ./martin_binance/margin/margin_req_win.txt
-```
-*For Windows* download file [margin_win_addon.zip](https://github.com/DogsTailFarmer/martin-binance/files/10262282/margin_win_addon.zip)
-and unzip it to the ```C:\Users\UserName\AppData\Local\Programs\margin\resources\python\lib\python3.7\site-packages```
-if margin installed in that place or find it yourself
-***
-After first install run
-```
-martin-binance-init
-```
-The structure of the working directory will be created and the necessary files will be copied. On init output you can find location.
-
-* Create [Telegram bot](https://github.com/DogsTailFarmer/martin-binance/wiki/Quick-start#create-telegram-bot) as described above and specify the data in ```ms_cfg.toml```
-***
-* Start margin in Demo mode
-* Add currency pair BTC/USDT
-* Set the custom fee level = 0.0% in the margin terminal settings
-* Add Python strategy:
-<p align="center"><img src="https://git.io/JDIiQ"></p>
-
-* Copy/paste the contents of the file ```/home/ubuntu/.MartinBinance/cli_0_BTCUSDT.py``` to the Code Editor window
-* Save, Run Strategy, Start
-
-Strategy is started.
-
-#### Setting trade pair
-The selection of the pair is determined by the window of the terminal in which the strategy is launched.
-
-### Add new exchange account (STANDALONE mode)
+### Add new exchange account
 <p id="add-new-exchange-account"></p>
 Adding an account is in two parts
 
