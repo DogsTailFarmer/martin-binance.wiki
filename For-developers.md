@@ -14,15 +14,3 @@ both independently (STANDALONE mode) and together with [margin.de](https://margi
 ### Independent way
 A fully independent strategy that can be used on exchanges that are supported by the
 [exchanges-wrapper](https://github.com/DogsTailFarmer/exchanges-wrapper). Description and examples of use referenced above.
-
-## Known issue
-_STANDALONE_ mode:
-
-* None
-
-_With margin.de:_
-* Not work more than one Python bot at the same time with "pure virtual function" error after some time.
-You can use new instance for new pair
-* Sometimes skips the partial fill signal from the margin layer
-* When you STOP strategy from margin terminal, close and then restart it, the strategy is started without approval and
-restore (can be duplicated) orders. If you want planed restart martin-binance - delete state.db in./margin folder before restart.
