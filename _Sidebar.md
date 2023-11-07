@@ -3,6 +3,7 @@
 + [Features](https://github.com/DogsTailFarmer/martin-binance/wiki/Features)
 + [Quick start](https://github.com/DogsTailFarmer/martin-binance/wiki/Quick-start)
     * [Prepare](https://github.com/DogsTailFarmer/martin-binance/wiki/Quick-start#prepare)
+    * [Create Telegram Bot](https://github.com/DogsTailFarmer/martin-binance/wiki/Quick-start#create-telegram-bot)
     * [From PIP](https://github.com/DogsTailFarmer/martin-binance/wiki/Quick-start#install-from-pip)
     * [From Docker](https://github.com/DogsTailFarmer/martin-binance/wiki/Quick-start#docker)    
     * [Setting trade pair](https://github.com/DogsTailFarmer/martin-binance/wiki/Quick-start#setting-trade-pair)
