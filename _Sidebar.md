@@ -33,6 +33,6 @@
     * [Limitations](https://github.com/DogsTailFarmer/martin-binance/wiki/Back-testing-and-parameters-optimization#limitations)
     * [Collect mode](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work/#collect-mode)
     * [Simulate mode](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work/#simulate-mode)
-    * [Visual comparison of session shots](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#visual-comparison-of-session-shots)
+    * [Visual comparison of session shots](https://github.com/DogsTailFarmer/martin-binance/wiki/Back-testing-and-parameters-optimization#visual-comparison-of-session-shots)
     * [Parameters optimization](https://github.com/DogsTailFarmer/martin-binance/wiki/Back-testing-and-parameters-optimization#parameters-optimization)
 + [For developers](https://github.com/DogsTailFarmer/martin-binance/wiki/For-developers)
