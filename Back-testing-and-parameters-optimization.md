@@ -14,11 +14,9 @@ For quality simulation and obtaining a repeatable result, all of the above matte
 
 The following solutions have been implemented for these items:
 
-1. This is the subject of research and optimization, with identical parameters, the strategy gives the same result in back testing mode
-2. Data collection and training sessions start from a zero state. The ability to start from any saved state is being studied
-3. Exchange data emulator
-    * market data - during the TC (Trade & Collect) session, the required set of data streams is stored
-    * user data - developed an exchange emulator that reliably reproduces basic functions, such as placing and executing orders and updating the accounting balance
+Exchange data emulator
+  * market data - during the TC (Trade & Collect) session, the required set of data streams is stored
+  * user data - developed an exchange emulator that reliably reproduces basic functions, such as placing and executing orders and updating the accounting balance
 4. Playback of the data stream is accelerated xN times, the "local time generator" is synchronized with this stream, all internal processes of the system are synchronously accelerated
 
 ### Limitations
