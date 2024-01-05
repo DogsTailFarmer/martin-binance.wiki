@@ -33,7 +33,7 @@ New parameter group added to configuration file:
 # Backtest mode parameters
 ex.MODE = 'T'  # 'T' - Trade, 'TC' - Trade and Collect, 'S' - Simulate
 ex.SAVE_DS = True  # Save session result data (ticker, orders) for compare
-ex.SAVE_PERIOD = 24 * 60 * 60  # sec, timetable for save data portion, but memory limitation consider also matter
+ex.SAVE_PERIOD = 24 * 60 * 60  # sec, timetable for save data portion
 ex.SAVED_STATE = False  # Use saved state for backtesing
 ```
 Use `ex.MODE = 'TC'` for collect WS stream data for later back-testing. You can use this mode for both - "paper" and real trading.
