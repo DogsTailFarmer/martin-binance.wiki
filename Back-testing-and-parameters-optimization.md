@@ -56,7 +56,6 @@ Where:
 The data is uploaded to the archive by an event that occurs earlier:
 * stop strategy by command
 * recording time exceeded, setting by parameter `SAVE_PERIOD = 24 * 60 * 60  # sec, timetable for save data portion`. Default value 24h.
-* free memory in the system has become less than 30%
 
 ### Simulate mode
 Take saved `back_test/binance_ETHBUSD/cli_7_ETHBUSD.py`, set `ex.MODE = 'S'` and start it.
