@@ -17,8 +17,6 @@ Install and setup all in list:
 * [Tmux Resurrect](https://github.com/tmux-plugins/tmux-resurrect)
 * [tmux-continuum](https://github.com/tmux-plugins/tmux-continuum)
 
-Find /service/tmux.service, edit your path and install it under systemctl. 
-
 Example for tmux configuration file .tmux.conf
 ~~~
 set -g @plugin 'tmux-plugins/tpm'
