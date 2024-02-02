@@ -1,4 +1,4 @@
-For STANDALONE mode you need separate terminal window for each task, separate for server and for each trading pair.
+You need separate terminal window for each task, separate for server and for each trading pair.
 If you plan to run a strategy on VPS then you need terminal program which:
 
 * multi windows/panes
