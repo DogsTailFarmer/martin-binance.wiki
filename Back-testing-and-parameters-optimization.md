@@ -1,3 +1,5 @@
+# Under maintenance
+
 A great opportunity to quickly and safely check how changing parameters affects the result
 
 ### Concept
@@ -24,38 +26,37 @@ Exchange data emulator
 However, this is a simple model that does not implement partial order fulfillment, market liquidity, slippage, the impact of own orders on the order book, etc.
 It should be taken into account that market conditions are changing in real time and super productive parameters in the past period may not be so effective in the future.
 
-* Use Trade & Collect mode on product system with caution. The accumulation of streaming data requires additional memory. There is a safety mechanism - if the amount of free memory in the system becomes less than 30%, data from the memory is uploaded to the file and the memory occupied for this process is freed.
-
 ### Collect mode
 New parameter group added to configuration file:
 
 ```
-# Backtest mode parameters
-ex.MODE = 'T'  # 'T' - Trade, 'TC' - Trade and Collect, 'S' - Simulate
-ex.SAVE_DS = True  # Save session result data (ticker, orders) for compare
-ex.SAVE_PERIOD = 24 * 60 * 60  # sec, timetable for save data portion
-ex.SAVED_STATE = False  # Use saved state for backtesing
+ex.MODE = 'TC'  # 'T' - Trade, 'TC' - Trade and Collect, 'S' - Simulate
+ex.SAVE_DS = False  # Save session result data (ticker, orders) for compare
+ex.SAVE_PERIOD = 3 * 60 * 60  # sec, timetable for save data portion
+ex.SELF_OPTIMIZATION = True  # Cyclic self-optimization of parameters, together with MODE == 'TC'
+ex.N_TRIALS = 500  # Number of optimization cycles for optuna study in self optimization mode
 ```
 Use `ex.MODE = 'TC'` for collect WS stream data for later back-testing. You can use this mode for both - "paper" and real trading.
 
-Set ```ex.SAVED_STATE = True``` if you want optimize started strategy. In this case it is necessary:
 * Stop strategy with save current state
 * Set Back testing parameters
 * Restart strategy from saved state in Trade&Collect mode
 
-As result, after stop strategy new file structure was created:
+As result, after `SAVE_PERIOD` time you get message:
 
-![image](https://github.com/DogsTailFarmer/martin-binance/assets/77513676/35ff07a8-6852-4473-a6d1-13665118b823)
+```
+16/02 20:19:34 Stream data for backtesting saved to /home/ubuntu/.MartinBinance/back_test/bybit_BTCUSDT
+16/02 20:19:34 Backtest data collect and optimize session ended
+```
+and new file structure was created:
+
+![image](https://github.com/DogsTailFarmer/martin-binance/assets/77513676/d02b006d-ffb6-478f-8139-131e549d070b)
 
 Where:
-* `back_test/binance_BTCUSDT/raw` - saved WS data for later back-testing
-* `back_test/binance_BTCUSDT/snapshot` - snapshot of the current session, containing the order history, separately buy/sell and ticker
-* `back_test/binance_BTCUSDT/cli_7_BTCUSDT.py` - copy of session parameters
-* `back_test/binance_BTCUSDT-HH:MM.zip` - archive with unloaded portion of session data
-
-The data is uploaded to the archive by an event that occurs earlier:
-* stop strategy by command
-* recording time exceeded, setting by parameter `SAVE_PERIOD = 24 * 60 * 60  # sec, timetable for save data portion`. Default value 24h.
+* `back_test/bybit_BTCUSDT/raw` - saved WS data for later back-testing
+* `back_test/bybit_BTCUSDT/snapshot` - snapshot of the current session, containing the order history, separately buy/sell
+* `back_test/bybit_BTCUSDT/cli_36_BTCUSDT.py` - copy of session parameters
+* `back_test/bybit_BTCUSDT/saved_state.json` - saved state before start collecting
 
 ### Simulate mode
 Take saved `back_test/binance_ETHBUSD/cli_7_ETHBUSD.py`, set `ex.MODE = 'S'` and start it.
@@ -82,8 +83,8 @@ By changing the trading parameters, you can get a different result. It's not ver
 ### Visual comparison of session shots
 Run `martin_binance/backtest/VCoSEL.py`. Select path for sessions snapshot for compare:
 
-* snapshot of the original session `back_test/binance_ETHBUSD/snapshot/`
-* snapshot of testing session `back_test/binance_ETHBUSD_mmdd-HH:MM/`
+* snapshot of the original session `back_test/bybit_BTCUSDT/snapshot/`
+* snapshot of testing session `back_test/bybit_BTCUSDT_mmdd-HH-MM-SS/`
 
 View result at `http://127.0.0.1:8050/`
 
