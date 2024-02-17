@@ -115,31 +115,31 @@ martin-binance-backtest
 in terminal window and select optimization parameters:
 ```
 ubuntu@vm2:~$ martin-binance-backtest
-[?] Select from saved: exchange_PAIR with the strategy you want to optimize: okx_OKBUSDC
- ❯ okx_OKBUSDC
+[?] Select from saved: exchange_PAIR with the strategy you want to optimize: bybit_BTCUSDT
+ ❯ bybit_BTCUSDT
 
-[?] New study session or optimization history plot from saved one: New
+[?] New study session or analise from saved one: New
  ❯ New
-   Plot from saved
+   Analise saved study session
 
-[?] Enter number of cycles, from 50 to 500: 2
-[I 2023-06-21 15:24:46,352] A new study created in RDB with name: okx_OKBUSDC
+[?] Enter number of cycles, from 10 to 1000: 50
+
 ```
 After end of study cycle you get optimization report:
 ```
-[I 2023-06-21 15:31:29,902] Trial 1 finished with value: 3.961858 and parameters: {'GRID_MAX_COUNT': 3, 'KBB': 2.0, 'LINEAR_GRID_K': 100, 'MARTIN': 9.0, 'ORDER_Q': 11, 'OVER_PRICE': 0.1, 'PRICE_SHIFT': 0.02, 'PROFIT': 0.15, 'PROFIT_MAX': 0.7, 'SHIFT_GRID_DELAY': 50}. Best is trial 1 with value: 3.961858.
-Optimal parameters: {'GRID_MAX_COUNT': 3, 'KBB': 2.0, 'LINEAR_GRID_K': 100, 'MARTIN': 9.0, 'ORDER_Q': 11, 'OVER_PRICE': 0.1, 'PRICE_SHIFT': 0.02, 'PROFIT': 0.15, 'PROFIT_MAX': 0.7, 'SHIFT_GRID_DELAY': 50} for get 3.961858
+Best trial: 5. Best value: 0.746675: 100%|███████████████████████████████| 50/50 [04:42<00:00,  5.65s/it]
+Optimal parameters: {'GRID_MAX_COUNT': 4, 'PRICE_SHIFT': 0.04, 'PROFIT': 0.05, 'PROFIT_MAX': 0.9, 'OVER_PRICE': 0.30000000000000004, 'ORDER_Q': 10, 'MARTIN': 5.0, 'SHIFT_GRID_DELAY': 80, 'KBB': 1.0, 'LINEAR_GRID_K': 0} for get 0.74667511
 Evaluate parameter importance based on completed trials in the given study:
-('OVER_PRICE', 0.17142857142866355)
-('KBB', 0.14285714285712012)
-('SHIFT_GRID_DELAY', 0.11428571428577569)
-('ORDER_Q', 0.11428571428569612)
-('GRID_MAX_COUNT', 0.11428571428569609)
-('LINEAR_GRID_K', 0.08571428571433179)
-('PROFIT_MAX', 0.08571428571427207)
-('PROFIT', 0.08571428571421236)
-('PRICE_SHIFT', 0.057142857142808236)
-('MARTIN', 0.028571428571424022)
-Study instance saved to sqlite:////home/ubuntu/.MartinBinance/back_test/okx_OKBUSDC/okx_OKBUSDC.db for later use
+('PROFIT_MAX', 0.3246408024767296)
+('KBB', 0.265048501896488)
+('MARTIN', 0.11786167668624496)
+('LINEAR_GRID_K', 0.07893770198345028)
+('OVER_PRICE', 0.07800826498352383)
+('SHIFT_GRID_DELAY', 0.0705445672491495)
+('PRICE_SHIFT', 0.030134064415064766)
+('PROFIT', 0.022059266650531328)
+('ORDER_Q', 0.010676851027290957)
+('GRID_MAX_COUNT', 0.0020883026315269555)
+Study instance saved to sqlite:////home/ubuntu/.MartinBinance/back_test/bybit_BTCUSDT/study.db for later use
 ```
-If you have not GUI on production instance, you can copy `Study instance ~/.MartinBinance/back_test/okx_OKBUSDC/okx_OKBUSDC.db` to GUI environment for the study. Use mode _"Plot from saved"_ and read [optuna](https://optuna.readthedocs.io/en/stable/tutorial/10_key_features/005_visualization.html#visualization) docs.
+If you have not GUI on production instance, you can copy `/back_test/bybit_BTCUSDT/study.db` to GUI environment for the study. Use mode _"Plot from saved"_ and read [optuna](https://optuna.readthedocs.io/en/stable/tutorial/10_key_features/005_visualization.html#visualization) docs.
