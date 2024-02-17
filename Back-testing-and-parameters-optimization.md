@@ -1,5 +1,3 @@
-# Under maintenance
-
 A great opportunity to quickly and safely check how changing parameters affects the result
 
 ### Concept
@@ -91,6 +89,34 @@ View result at `http://127.0.0.1:8050/`
 ### Parameters optimization
 To find the optimal trading parameters, the framework [optuna](https://optuna.org/) is used.
 
+🚀 Starting with version 2.1.2, new functionality has become: continuous cyclic search for optimal meta-parameters
+
+Just set parameters:
+
+```
+ex.MODE = 'TC'  # 'T' - Trade, 'TC' - Trade and Collect, 'S' - Simulate
+ex.SELF_OPTIMIZATION = True  # Cyclic self-optimization of parameters, together with MODE == 'TC'
+ex.SAVE_PERIOD = 1 * 10 * 60  # sec, timetable for save data portion
+ex.N_TRIALS = 500  # Number of optimization cycles for optuna study in self optimization mode
+```
+
+and restart strategy. Periodically you get message from back testing control subsystem:
+
+```
+17/02 18:09:25 Updating strategy parameters from backtest optimal, predicted value 34.30023114 -> 72.85014514
+17/02 18:09:25 GRID_MAX_COUNT: 5 -> 3
+17/02 18:09:25 PRICE_SHIFT: 0 -> 0.0
+17/02 18:09:25 PROFIT: 0.1 -> 0.2
+17/02 18:09:25 PROFIT_MAX: 0.35 -> 0.9
+17/02 18:09:25 OVER_PRICE: 0.6 -> 0.1
+17/02 18:09:25 ORDER_Q: 12 -> 10
+17/02 18:09:25 MARTIN: 10 -> 5.0
+17/02 18:09:25 SHIFT_GRID_DELAY: 5 -> 110
+17/02 18:09:25 KBB: 0.1 -> 1.5
+17/02 18:09:25 LINEAR_GRID_K: 0 -> 80
+17/02 18:09:25 Strategy parameters are optimal now. Optimization cycle duration 0:13:32
+```
+### Some details:
 Look at the file `martin_binance/backtest/OoTSP.py`. Here the parameters for optimization and the limits of their change are set.
 ```
 def objective(trial):
