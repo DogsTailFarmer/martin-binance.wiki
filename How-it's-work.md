@@ -129,17 +129,25 @@ and bot restarted.
 ### Fee options
 To correctly count fees for MAKER and TAKER, you must set the FEE_MAKER and FEE_TAKER parameters.
 
-For a third currency fee, such as BNB on Binance, or HT on Huobi, set FEE_IN_PAIR = False
+For fee processing in first or second currency only, like as HTX on HTX or BNB on Binance, use `FEE_FIRST = True` or `FEE_SECOND = True`
 
-For fee processing for second currency only, like as KRAKEN, use FEE_SECOND = True
+Attention: the commission, which is charged in the third coin (HTX or BNB, for example), is taken into account in the calculation of income and accumulated on account at current pair assets and must be converted in third asset for payment of commission.
 
-Priority of parameters from larger to smaller is:
-* FEE_IN_PAIR 
-* FEE_BNB_IN_PAIR
-* FEE_SECOND
+### Keeping level of first asset
+In this case, if the commission is charged in a third currency, you need to monitor its availability on the main (HTX) or sub-account.
+To maintain a given balance of the desired asset, launch a separate pair on the main account, where free funds are accumulated with the following parameters:
 
-Attention: the commission, which is charged in the third coin, is not taken into account in the calculation of income.
-Control the return on the balance of three coins.
+> ex.SYMBOL = 'HTXUSDT'                 # Using HTX as an example, the commission is charged from HTX to the main account
+>
+> ex.AMOUNT_FIRST = Decimal('1500000')  # Target level of first (HTX) asset
+>
+> ex.AMOUNT_SECOND = Decimal('20')      # Depo in second coin (USDT) for Buy cycle
+>
+> ex.GRID_ONLY = True
+>
+> ex.COLLECT_ASSETS = False
+
+Thus, as HTX is spent to pay the commission, as soon as the level falls below the target and there is a sufficient amount of USDT, the buying cycle starts.
 
 ### Deposit and withdraw assets on active strategy
 It is better to change the assets amount for the strategy when it has completed the cycle and stopped. However,
