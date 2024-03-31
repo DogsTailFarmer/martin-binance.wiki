@@ -21,6 +21,7 @@
     * [Place take profit order](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#place-take-profit-order)
     * [Restart](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#restart)
     * [Fee options](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#fee-options)
+    * [Keeping level of first asset](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#keeping-level-of-firs-asset)
     * [Deposit and withdraw assets on active strategy](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#deposit-and-withdraw-assets-on-active-strategy)
     * [Telegram notification](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#telegram-notification)
     * [Telegram control](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#telegram-control)
