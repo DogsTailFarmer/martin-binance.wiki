@@ -135,7 +135,7 @@ There is no need to restart the strategy, updates will be used in the next cycle
   "LINEAR_GRID_K": {"type": "int", "range": [0, 500], "step": 50}
 }
 ```
-When setting limit values, consider the type and step ratio. Type can be int or flow, flow matches Decimal() in `cli_X_AAABBB.py`.
+When setting limit values, consider the type and step ratio. Type can be int or float, float matches Decimal() in `cli_X_AAABBB.py`.
 
 Just run the
 ```
