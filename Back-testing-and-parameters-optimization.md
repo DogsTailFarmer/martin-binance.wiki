@@ -96,11 +96,11 @@ Just set parameters:
 ```
 ex.MODE = 'TC'  # 'T' - Trade, 'TC' - Trade and Collect, 'S' - Simulate
 ex.SELF_OPTIMIZATION = True  # Cyclic self-optimization of parameters, together with MODE == 'TC'
-ex.SAVE_PERIOD = 1 * 10 * 60  # sec, timetable for save data portion
+ex.SAVE_PERIOD = 6 * 60 * 60  # sec, timetable for save data portion
 ex.N_TRIALS = 500  # Number of optimization cycles for optuna study in self optimization mode
 ```
 
-and restart strategy. Periodically you get message from back testing control subsystem:
+and restart strategy. Periodically you get message from back testing control subsystem*:
 
 ```
 17/02 18:09:25 Updating strategy parameters from backtest optimal, predicted value 34.30023114 -> 72.85014514
@@ -114,26 +114,29 @@ and restart strategy. Periodically you get message from back testing control sub
 17/02 18:09:25 SHIFT_GRID_DELAY: 5 -> 110
 17/02 18:09:25 KBB: 0.1 -> 1.5
 17/02 18:09:25 LINEAR_GRID_K: 0 -> 80
-17/02 18:09:25 Strategy parameters are optimal now. Optimization cycle duration 0:13:32
+17/02 18:09:25 Strategy parameters are optimal now. Optimization cycle duration 9:13:32
 ```
+*_After the first optimization stage, the parameters will be updated in any case, even if the income of the period is zero._
+
 ### Some details:
-Look at the file `martin_binance/backtest/OoTSP.py`. Here the parameters for optimization and the limits of their change are set.
+You can arbitrarily change the composition of parameters and limit values. Edit the `.MartinBinance/trial_params.json` file.
+There is no need to restart the strategy, updates will be used in the next cycle. This setting is the same for all trading pairs.
+```json
+{
+  "GRID_MAX_COUNT": {"type": "int", "range": [3, 5]},
+  "PRICE_SHIFT": {"type": "float", "range": [0, 0.05], "step": 0.01},
+  "PROFIT": {"type": "float", "range": [0.05, 0.2], "step": 0.05},
+  "PROFIT_MAX": {"type": "float", "range": [0.4, 1.0], "step": 0.05},
+  "OVER_PRICE": {"type": "float", "range": [0.1, 1], "step": 0.1},
+  "ORDER_Q": {"type": "int", "range": [6, 12]},
+  "MARTIN": {"type": "float", "range": [5, 15], "step": 0.5},
+  "SHIFT_GRID_DELAY": {"type": "int", "range": [10, 150], "step": 10},
+  "KBB": {"type": "float", "range": [0.5, 4], "step": 0.5},
+  "LINEAR_GRID_K": {"type": "int", "range": [0, 500], "step": 50}
+}
 ```
-def objective(trial):
-    params = {
-        'GRID_MAX_COUNT': trial.suggest_int('GRID_MAX_COUNT', 3, 5),
-        'PRICE_SHIFT': trial.suggest_float('PRICE_SHIFT', 0, 0.05, step=0.01),
-        'PROFIT': trial.suggest_float('PROFIT', 0.05, 0.15, step=0.05),
-        'PROFIT_MAX': trial.suggest_float('PROFIT_MAX', 0.25, 1.0, step=0.05),
-        'OVER_PRICE': trial.suggest_float('OVER_PRICE', 0.1, 1, step=0.1),
-        'ORDER_Q': trial.suggest_int('ORDER_Q', 6, 12),
-        'MARTIN': trial.suggest_float('MARTIN', 5, 15, step=1),
-        'SHIFT_GRID_DELAY': trial.suggest_int('SHIFT_GRID_DELAY', 10, 60, step=5),
-        'KBB': trial.suggest_float('KBB', 1, 5, step=0.5),
-        'LINEAR_GRID_K': trial.suggest_int('LINEAR_GRID_K', 0, 100, step=10),
-    }
-    return try_trade(**params)
-```
+When setting limit values, consider the type and step ratio. Type can be int or flow, flow matches Decimal() in `cli_X_AAABBB.py`.
+
 Just run the
 ```
 martin-binance-backtest
