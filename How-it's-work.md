@@ -134,6 +134,8 @@ For fee processing in first or second currency only, like as HTX on HTX or BNB o
 Attention: the commission, which is charged in the third coin (HTX or BNB, for example), is taken into account in the calculation of income and accumulated on account at current pair assets and must be converted in third asset for payment of commission.
 
 ### Keeping level of first asset
+![image](https://github.com/DogsTailFarmer/martin-binance/assets/77513676/82bafaea-8b4d-4138-a7de-ccae1fa421e2)
+
 In this case, if the commission is charged in a third currency, you need to monitor its availability on the main (HTX) or sub-account.
 To maintain a given balance of the desired asset, launch a separate pair on the main account, where free funds are accumulated with the following parameters:
 
