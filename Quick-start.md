@@ -63,13 +63,15 @@ For Ubuntu it will be here: ```home/user/.MartinBinance/```
 ```console
 docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/__init__.py" > init.py && \
   docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/ms_cfg.toml" > ms_cfg.toml &&\
+  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/trial_params.json" > trial_params.json &&\
   docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/funds_rate.db" > funds_rate.db &&\
   docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/cli_0_BTCUSDT.py" > cli_0_BTCUSDT.py &&\
   docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/cli_1_BTCUSDT.py" > cli_1_BTCUSDT.py &&\
   docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/cli_2_TESTBTCTESTUSDT.py" > cli_2_TESTBTCTESTUSDT.py &&\
   docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/cli_3_BTCUSDT.py" > cli_3_BTCUSDT.py &&\
   python3 init.py &&\
-  rm init.py && rm ms_cfg && rm funds_rate.db && rm cli_0_BTCUSDT.py && rm cli_1_BTCUSDT.py && cli_2_TESTBTCTESTUSDT.py && cli_3_BTCUSDT.py
+  rm init.py && rm ms_cfg && rm funds_rate.db && rm cli_0_BTCUSDT.py && rm cli_1_BTCUSDT.py && rm cli_2_TESTBTCTESTUSDT.py && rm cli_3_BTCUSDT.py &&\
+  rm trial_params.json
 ```
 #### Start client
 ```console
