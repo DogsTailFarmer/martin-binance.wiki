@@ -59,19 +59,20 @@ docker pull ghcr.io/dogstailfarmer/martin-binance:latest
 
 #### First run
 The structure of the working directory will be created and the necessary files will be copied:
-For Ubuntu it will be here: ```home/user/.MartinBinance/```
+
+For Ubuntu run commands in terminal: 
 ```console
-docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/__init__.py" > init.py && \
-  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/ms_cfg.toml" > ms_cfg.toml &&\
-  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/trial_params.json" > trial_params.json &&\
-  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/funds_rate.db" > funds_rate.db &&\
-  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/cli_0_BTCUSDT.py" > cli_0_BTCUSDT.py &&\
-  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/cli_1_BTCUSDT.py" > cli_1_BTCUSDT.py &&\
-  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/cli_2_TESTBTCTESTUSDT.py" > cli_2_TESTBTCTESTUSDT.py &&\
-  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/cli_3_BTCUSDT.py" > cli_3_BTCUSDT.py &&\
-  python3 init.py &&\
-  rm init.py && rm ms_cfg && rm funds_rate.db && rm cli_0_BTCUSDT.py && rm cli_1_BTCUSDT.py && rm cli_2_TESTBTCTESTUSDT.py && rm cli_3_BTCUSDT.py &&\
-  rm trial_params.json
+  mkdir -p tmp_mb/templates &&\
+  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/__init__.py" > tmp_mb/init.py &&\
+  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/ms_cfg.toml" > tmp_mb/templates/ms_cfg.toml &&\
+  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/trial_params.json" > tmp_mb/templates/trial_params.json &&\
+  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/funds_rate.db" > tmp_mb/templates/funds_rate.db &&\
+  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/cli_0_BTCUSDT.py" > tmp_mb/templates/cli_0_BTCUSDT.py &&\
+  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/cli_1_BTCUSDT.py" > tmp_mb/templates/cli_1_BTCUSDT.py &&\
+  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/cli_2_TESTBTCTESTUSDT.py" > tmp_mb/templates/cli_2_TESTBTCTESTUSDT.py &&\
+  docker run --rm --entrypoint /bin/sh martin-binance -c "cat ./martin_binance/templates/cli_3_BTCUSDT.py" > tmp_mb/templates/cli_3_BTCUSDT.py &&\
+  python3 tmp_mb/init.py;\
+  rm -R -f tmp_mb
 ```
 #### Start client
 ```console
