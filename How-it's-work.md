@@ -151,12 +151,14 @@ To maintain a given balance of the desired asset, launch a separate pair on the 
 
 Thus, as HTX is spent to pay the commission, as soon as the level falls below the target and there is a sufficient amount of USDT, the buying cycle starts.
 
-### Deposit and withdraw assets on active strategy **In service**
-**Depositing Asset**: There is no limitation on depositing assets. Depositing any asset from pair within an active strategy will involve them in active trading, leading to adjustments of internal variables and, if necessary, re-balancing of orders.
+### Deposit and withdraw assets on active strategy
+**Depositing Asset**:
+* There is no limitation on depositing assets. Depositing any asset from pair within an active strategy will involve them in active trading, leading to adjustments of internal variables and, if necessary, re-balancing of orders.
 
-**Withdraw Asset**: If all grid orders and take profit orders are fully placed, then only free assets that are not currently involved in active trading are available for withdrawal. In this case, the withdrawal is safe. If some orders in hold state ...to be continue...
-
-Use the exchange's deposit and withdrawal tools to manage your funds. Any necessary adjustments will be made automatically.
+**Withdrawing Asset**:
+* Employ [Asset management](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#asset-management) to extract accrued profits without halting the strategy's operation.
+* For preferred withdrawal while minimizing working capital, await the completion of the active cycle. Utilize Telegram-based management to stop the strategy, withdraw the asset, adjust initial parameters, and relaunch the strategy.
+* You can also withdraw all available funds (not locked in orders) at any time. Depending on the strategy's state, this may have unintended consequences.
 
 ### Telegram notification
 Basic information about the state of the bot, for example, about the start and results of the cycle,
