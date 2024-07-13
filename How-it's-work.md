@@ -138,21 +138,44 @@ Attention: the commission, which is charged in the third coin (HTX or BNB, for e
 
 In this case, if the commission is charged in a third currency, you need to monitor its availability on the main (HTX) or sub-account.
 To maintain a given balance of the desired asset, launch a separate pair on the main account, where free funds are accumulated with the following parameters:
-
-> ex.SYMBOL = 'HTXUSDT'                 # Using HTX as an example, the commission is charged from HTX to the main account
->
-> ex.AMOUNT_FIRST = Decimal('1500000')  # Target level of first (HTX) asset
->
-> ex.AMOUNT_SECOND = Decimal('20')      # Depo in second coin (USDT) for Buy cycle
->
-> ex.GRID_ONLY = True
->
-> ex.COLLECT_ASSETS = False
+```Python
+ex.SYMBOL = 'HTXUSDT'                 # Using HTX as an example, the commission is charged from HTX to the main account
+ex.AMOUNT_FIRST = Decimal('1500000')  # Target level of first (HTX) asset
+ex.AMOUNT_SECOND = Decimal('20')      # Depo in second coin (USDT) for Buy cycle
+ex.GRID_ONLY = True
+ex.COLLECT_ASSETS = False
+```
 
 Thus, as HTX is spent to pay the commission, as soon as the level falls below the target and there is a sufficient amount of USDT, the buying cycle starts.
 
 ### Maintaining a supply of BNB in ​​a sub-account to pay fees
-* qwe
+**Implemented for Binance sub-accounts only**
+
+To receive a commission discount you must:
+  + enable the option in the account settings on the exchange _use BNB to pay commission_
+  + have enough BNB in ​​the sub-account in addition to the pair assets
+
+The process of supplying working sub-accounts with BNB is now automated. To understand, a view from above:
+
+* The working strategy on the sub-accounts generates profit
+* Using [Asset management](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#asset-management) the profit is accumulated on the master sub-account
+* Using the [Keeping level of first asset](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#keeping-level-of-first-asset) settings, the specified volume of BNB is maintained on the master sub-account
+* These settings force the working pair to monitor the BNB level and generate a request to the strategy on master sub-account for replenishment (the strategy on the master sub-account and working strategies must be launched on the same instance, `funds_rate.db` is used to the BNB transfer request):
+```Python
+ex.FEE_MAKER = Decimal('0.075')  # standard exchange Fee for maker
+ex.FEE_TAKER = Decimal('0.075')  # standard exchange Fee for taker
+ex.FEE_FIRST = False  # For example fee in BNB and BNB in pair, and it is base asset
+ex.FEE_SECOND = False  # For example fee in BNB and BNB in pair, and it is quote asset
+# Setting for auto deposit BNB on subaccount for fee payment. For Binance subaccount only.
+# See also https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#keeping-level-of-first-asset
+ex.FEE_BNB = {
+    'id_exchange': 0,                               # Where collected assets and keeping BNB volume
+    'symbol': 'BNB/USDT',                           # Specified on the source strategy (id_exchange above)
+    'email': 'sub-account@email.com',               # Email registered on this subaccount
+    'target_amount': '0',                           # BNB in USD equivalent, no less than min_notional
+    'tranche_volume': '0'                           # BNB in USD equivalent, no less than min_notional
+}
+```
 
 ### Deposit and withdraw assets on active strategy
 **Depositing Asset**:
