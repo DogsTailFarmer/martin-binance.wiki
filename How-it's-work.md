@@ -152,23 +152,11 @@ To maintain a given balance of the desired asset, launch a separate pair on the 
 Thus, as HTX is spent to pay the commission, as soon as the level falls below the target and there is a sufficient amount of USDT, the buying cycle starts.
 
 ### Deposit and withdraw assets on active strategy
-It is better to change the assets amount for the strategy when it has completed the cycle and stopped. However,
-subject to the following conditions and restrictions and some luck, you can do this on a running strategy.
+**Depositing Asset**: There is no limitation on depositing assets. Depositing any asset from pair within an active strategy will involve them in active trading, leading to adjustments of internal variables and, if necessary, re-balancing of orders.
 
-Limits there are next:
-* strategy must be in "stable state". This means that the grid and take profit order are placed and the current price is
-equidistant from them.
-* Before withdrawing you must get actual info about Free assets (find it on status report in Telegram)
+**Withdraw Asset**: If all grid orders and take profit orders are fully placed, then only free assets that are not currently involved in active trading are available for withdrawal. In this case, the withdrawal is safe. If some orders are held, attempting to withdraw an asset needed to place them may result in a warning.
 
-*Deposit* asset: For Reverse cycle the increase in the current deposit volume does not occur, the added volume will be
-taken into account as free. For a direct cycle, the deposit will be increased for the second currency in the Buy cycle
-and for the first in the Sell cycle.
-
-*Withdraw* asset: If all grid orders and take profit order are placed, then only free assets that are not involved
-in the turnover are available for withdrawal. If some orders are held, you may accidentally withdraw the asset
-necessary for their placement. In this case, you will receive a warning.
-
-Use the exchange tools for I/O funds, the necessary and possible adjustments will be made automatically.
+Use the exchange's deposit and withdrawal tools to manage your funds. Any necessary adjustments will be made automatically.
 
 ### Telegram notification
 Basic information about the state of the bot, for example, about the start and results of the cycle,
