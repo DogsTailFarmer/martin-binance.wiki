@@ -22,7 +22,7 @@
     * [Restart](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#restart)
     * [Fee options](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#fee-options)
     * [Keeping level of first asset](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#keeping-level-of-first-asset)
-    * [Maintaining a supply of BNB in ​​a sub-account to pay fees](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#maintaining-a-supply-of-BNB-in-​a-sub-account-to-pay-fees)
+    * [Maintaining a supply of BNB in ​​a sub-account to pay fees](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#maintaining-a-supply-of-bnb-in-a-sub-account-to-pay-fees)
     * [Deposit and withdraw assets on active strategy](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#deposit-and-withdraw-assets-on-active-strategy)
     * [Telegram notification](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#telegram-notification)
     * [Telegram control](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#telegram-control)
