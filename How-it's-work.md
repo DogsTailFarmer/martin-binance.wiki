@@ -151,7 +151,7 @@ To maintain a given balance of the desired asset, launch a separate pair on the 
 
 Thus, as HTX is spent to pay the commission, as soon as the level falls below the target and there is a sufficient amount of USDT, the buying cycle starts.
 
-### Maintaining a supply of BNB in ​​a subaccount to pay fees
+### Maintaining a supply of BNB in ​​a sub account to pay fees
 
 ### Deposit and withdraw assets on active strategy
 **Depositing Asset**:
