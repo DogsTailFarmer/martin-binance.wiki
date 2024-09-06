@@ -142,6 +142,7 @@ To maintain a given balance of the desired asset, launch a separate pair on the 
 ex.SYMBOL = 'HTXUSDT'                 # Using HTX as an example, the commission is charged from HTX to the main account
 ex.AMOUNT_FIRST = Decimal('1500000')  # Target level of first (HTX) asset
 ex.AMOUNT_SECOND = Decimal('20')      # Depo in second coin (USDT) for Buy cycle
+ex.START_ON_BUY = True                # First cycle direction
 ex.GRID_ONLY = True
 ex.COLLECT_ASSETS = False
 ```
