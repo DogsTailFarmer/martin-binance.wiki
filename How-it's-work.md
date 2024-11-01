@@ -204,7 +204,9 @@ after first run strategy in Telegram bot use /start command once.
 If all is normal, you will receive a confirmation that the system has received the command within 10 seconds.
 
 ### Save data for external analytics
-Analytic subsystem is not mandatory and has no impact on trading strategy.
+Analytic subsystem is not mandatory and has no impact on trading strategy. From 3.0.16 you can use `SAVE_ASSET = False` parameter for disable this feature.  This can be useful if:
+* you want to save resources if you don't need this feature overall
+* if bots for one (sub)account are running on different VPS instances, then this feature should be disabled on one of them to avoid data duplication in the consolidated analytics.
 
 All data collected into ```funds_rate.db```
 
