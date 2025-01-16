@@ -190,7 +190,7 @@ ex.FEE_BNB = {
 ### Telegram
 You can use Telegram to interact with the strategy. Next are a few simple steps:
 * Register bot
-* Generate and install certificates
+* Generate SSL certificates
 * Set up configuration files
 * Launch a Telegram proxy server
 
