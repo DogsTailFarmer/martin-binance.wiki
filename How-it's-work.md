@@ -266,7 +266,7 @@ can be sent to Telegram bot.
 * end - stop after end of cycle, direct and reverse, no difference
 * restart - save current state, reload config and restart
 
-All commands are sent as a reply to message from desired strategy. Use simple text message or menu items. For use menu 
+All commands are sent as a _reply_ to message from desired strategy. Use simple text message or menu items. For use menu 
 after first run strategy in Telegram bot use /start command once.
 If all is normal, you will receive a confirmation that the system has received the command within 10 seconds.
 
