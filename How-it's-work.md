@@ -187,13 +187,80 @@ ex.FEE_BNB = {
 * For preferred withdrawal while minimizing working capital, await the completion of the active cycle. Utilize Telegram-based management to stop the strategy, withdraw the asset, adjust initial parameters, and relaunch the strategy.
 * You can also withdraw all available funds (not locked in orders) at any time. Depending on the strategy's state, this may have unintended consequences.
 
-### Telegram notification
+### Telegram
+You can use Telegram to interact with the strategy. Next are a few simple steps:
+* Register bot
+* Generate and install certificates
+* Set up configuration files
+* Launch a Telegram proxy server
+
+#### Create Telegram bot
+* Register [Telegram bot](https://t.me/BotFather)
+* Get token
+* Find chat_id. Just start [IDBot](https://t.me/username_to_id_bot) and get chat_id
+
+### Generate ssl certificates
+```Console
+mkdir ~/.MartinBinance/keys
+cd ~/.MartinBinance/keys
+```
+Proxy Service pair
+```
+openssl req -x509 -newkey rsa:2048 -nodes -subj '/CN=localhost' --addext 'subjectAltName=IP:aaa.bbb.ccc.ddd' -keyout tlg-proxy.key -out tlg-proxy.pem
+```
+Where `aaa.bbb.ccc.ddd` is the IP address your Telegram-proxy
+
+Client pair
+```
+openssl req -x509 -newkey rsa:2048 -nodes -subj '/CN=localhost' -keyout tlg-client.key -out tlg-client.pem
+```
+If the client and proxy server are located on different instances, simply duplicate all certificates in the `~/.MartinBinance/keys` folder.
+
+* After create environment specify this data into ```/home/ubuntu/.MartinBinance/config/ms_cfg.toml```, use template.
+
+```Toml
+[Telegram]
+tlg_url = "https://api.telegram.org/bot"
+tlg_proxy_host = "aaa.bbb.ccc.ddd"  # IP Proxy for Telegram
+tlg_proxy_port = 50061
+chat_id = "*** Place channel_id there ***"
+heartbeat = 10  # sec
+
+   [[Bots]]
+   id_exchange = [0, 4, 8]  # 'Binance', 'Demo - Binance', 'Binance US'
+   token = "********** Place Token for Telegram bot there ***********"
+
+   [[Bots]]
+   id_exchange = [1, 5]  # 'Demo - OKEX', 'OKEX'
+   token = "********** Place Token for Telegram bot there ***********"
+
+   [[Bots]]
+   id_exchange = [2, 6]  # "Demo - Bitfinex", "Bitfinex"
+   token = "********** Place Token for Telegram bot there ***********"
+
+   [[Bots]]
+   id_exchange = [3, 9]  # "Demo - Bitfinex", "Bitfinex"
+   token = "********** Place Token for Telegram bot there ***********"
+```
+
+#### Start Telegram proxy service
+IMPORTANT: one instance for all strategies, even if they are running on different VPS
+
+You can run `martin_binance/telegram_proxy/tlg_proxy.py` in terminal or install it as service, to do this use `martin_binance/service/tlg-proxy.service`
+
+For use Telegram with specific strategy setup ```cli_XX_AAABBB.py```:
+
+```
+ex.TLG_SERVICE = True  # Enable Tlg bot service
+```
+
+#### Telegram notification
 Basic information about the state of the bot, for example, about the start and results of the cycle,
 can be sent to Telegram bot.
 
 <p align="center"><img src="https://user-images.githubusercontent.com/77513676/198888456-5d1af806-d0f3-42dd-be03-dad57669e6a7.png"></p>
 
-### Telegram control
+#### Telegram control
 * status - get current status
 * stop - stop after end of cycle (if current cycle is reverse - only after back to direct cycle)
 * end - stop after end of cycle, direct and reverse, no difference
