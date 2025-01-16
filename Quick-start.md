@@ -8,12 +8,6 @@ For test purpose create API key pair:
 
 *You can test strategy on Binance, OKX, Bitfinex and Bybit exchanges, where realized "paper trade mode"*
 
-#### Create Telegram bot
-* Register [Telegram bot](https://t.me/BotFather)
-* Get token
-* Find channel_id. Just start [IDBot](https://t.me/username_to_id_bot) and get channel_id
-* After create environment specify this data into ```/home/ubuntu/.MartinBinance/config/ms_cfg.toml``` for 'Demo - Binance', 0
-
 ### Install from pip
 
 ```console
