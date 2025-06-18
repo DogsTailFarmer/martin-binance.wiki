@@ -206,13 +206,13 @@ cd ~/.MartinBinance/keys
 ```
 Proxy Service pair
 ```
-openssl req -x509 -newkey rsa:2048 -nodes -subj '/CN=localhost' --addext 'subjectAltName=IP:aaa.bbb.ccc.ddd' -keyout tlg-proxy.key -out tlg-proxy.pem
+openssl req -x509 -days 365 -newkey rsa:2048 -nodes -subj '/CN=localhost' --addext 'subjectAltName=IP:aaa.bbb.ccc.ddd' -keyout tlg-proxy.key -out tlg-proxy.pem
 ```
 Where `aaa.bbb.ccc.ddd` is the IP address your Telegram-proxy
 
 Client pair
 ```
-openssl req -x509 -newkey rsa:2048 -nodes -subj '/CN=localhost' -keyout tlg-client.key -out tlg-client.pem
+openssl req -x509 -days 365 -newkey rsa:2048 -nodes -subj '/CN=localhost' -keyout tlg-client.key -out tlg-client.pem
 ```
 If the client and proxy server are located on different instances, simply duplicate all certificates in the `~/.MartinBinance/keys` folder.
 
