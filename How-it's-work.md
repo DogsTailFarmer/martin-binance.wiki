@@ -265,6 +265,7 @@ can be sent to Telegram bot.
 * stop - stop after end of cycle (if current cycle is reverse - only after back to direct cycle)
 * end - stop after end of cycle, direct and reverse, no difference
 * restart - save current state, reload config and restart
+* exit - Exit from apps as `Ctrl-C` locally
 
 All commands are sent as a _reply_ to message from desired strategy. Use simple text message or menu items. For use menu 
 after first run strategy in Telegram bot use /start command once.
