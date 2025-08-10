@@ -11,7 +11,7 @@ For test purpose create API key pair:
 ### Install from pip
 
 ```console
-pip install martin-binance
+pip install --break-system-packages martin-binance
 ```
 After first install run:
 ```console
@@ -41,7 +41,7 @@ Strategy is started.
 
 For upgrade to latest versions use:
 ```console
-pip install -U martin-binance
+pip install --break-system-packages -U martin-binance
 ```
 
 ### Docker
