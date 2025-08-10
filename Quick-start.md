@@ -13,6 +13,8 @@ For test purpose create API key pair:
 ```console
 pip install --break-system-packages martin-binance
 ```
+*Meantime you can omit flag `--break-system-packages`, but then you'll have to dance in the rain with `.venv` or `pipx`*
+
 After first install run:
 ```console
 exchanges-wrapper-init
