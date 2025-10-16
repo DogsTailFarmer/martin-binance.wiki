@@ -42,7 +42,7 @@ Strategy is started.
 
 For upgrade to latest versions use:
 ```console
-pip install --break-system-packages -U martin-binance
+pip install -U martin-binance
 ```
 
 ### Docker
