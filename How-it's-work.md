@@ -293,7 +293,7 @@ Also, you can try the ```martin_binance/service/grafana.json``` as example of co
 If you have several trading pairs on different exchanges, then regular valuation of the asset is a very time-consuming
 task.
 
-<p align="center"><img src="https://git.io/JDIPt"></p>
+<p align="center"><img src="https://github.com/DogsTailFarmer/martin-binance/blob/af90c039b5d19fd09551b0ddbbcad944ae84a0a9/doc/graf1.png"></p>
 
 At the end of each trading cycle, deposit data recorded for each currency. Once a day, the current currency rate to USD
 is queried. In ```funds_rate_exporter.py``` of times per minute calculated data for unloading in
