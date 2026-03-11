@@ -3,7 +3,7 @@ Its volume is equal to the sum of the executed grid orders, and the price compen
 
 ![](https://user-images.githubusercontent.com/77513676/191544694-21f28b6f-9d6c-4258-b686-c29653dc9c77.png)
 
-What is the chip? After each grid order executed, the price of the take profit order (TP)
+After each grid order executed, the price of the take profit order (TP)
 approaches the price of the grid, which requires less bounce to perform it.
 
 If all grid orders filled, then reverse and start the cycle in another direction.
