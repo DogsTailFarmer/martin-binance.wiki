@@ -317,7 +317,7 @@ accumulation, conversion, distribution, withdrawal.
 
 ### Monitoring and convert crypto assets into stable coin
 
-The success of many trading strategies ensures a regular influx of small amounts of cryptocurrency and stablecoins into the main account. This strategy can be used to automatically convert cryptocurrency into stablecoins.
+Many trading strategies ensure a regular influx of small amounts of cryptocurrency into the main account. This strategy can be used to automatically convert cryptocurrency into stablecoins.
 
 **Main Use Cases:**
 
