@@ -309,21 +309,74 @@ The result of working in the reverse cycle is a gradual accumulation of assets t
 and can be withdrawn. With a significant number of trading pairs on several sub-accounts, this is a rather laborious
 task. First, you need to transfer the available funds to one account and convert these assets into one coin.
 
-
 Starting from version 1.2.10, the function of automatic transfer of free funds from operating sub-accounts to the main
 account is implemented.
 
 In this case, the main account is not used for trading, it serves for asset management:
 accumulation, conversion, distribution, withdrawal.
 
-Some settings change:
+### Monitoring and convert crypto assets into stable coin
 
-Update ```cli_XX_AAABBB.py``` from ```martin_binance/cli_0_BTCUSDT.py.template``` and
-  set up params ```ex.COLLECT_ASSETS = True```
+Successful operation of many trading strategies requires a regular inflow of small amounts of cryptocurrency and stablecoins to the main account. This strategy can be used for automatic conversion of cryptocurrencies into stablecoins.
 
-Also need change into exchanges-wrapper server config file, see
-[details here](https://github.com/DogsTailFarmer/exchanges-wrapper/blob/master/CHANGELOG.md#added-for-new-features)
+**Main Use Cases:**
 
+- Multiple working strategies on several sub-accounts, accumulating free profits on the main account  
+  - A separate pair for converting each crypto asset  
+  - Cyclic execution of a predefined list (preferred option, saves resources)
+
+In both cases, for each asset that needs to be converted, the following pair must be configured: `.MartinBinance/cli_0_BTCUSDT.py`:
+
+```python
+ex.START_ON_BUY = False  # First cycle direction
+ex.AMOUNT_FIRST = Decimal('0')  # Deposit for Sale cycle in first currency
+ex.USE_ALL_FUND = True  # Use all available funds for initial cycle or all-time for GRID_ONLY
+ex.AMOUNT_SECOND = Decimal('0')  # Deposit for Buy cycle in second currency
+
+ex.GRID_ONLY = True  # Only place grid orders for buy/sell asset
+ex.COLLECT_ASSETS = False  # Transfer free assets to main account, valid for sub-account only
+```
+
+These are general settings. The goal is to sell all crypto as quickly as possible under the best current conditions. All available cryptocurrency is converted into a stablecoin by placing a grid of orders. A take-profit order is not placed. Price changes are monitored, and the grid is re-submitted if necessary. After the sale cycle, the balance is monitored, and if a new deposit of crypto arrives, the cycle is repeated.
+
+In this case, each script runs in a separate terminal window, one per cryptocurrency that needs to be converted.
+
+If you set the parameter:
+
+```python
+ex.GRID_ONLY_EXIT = True  # Exit after selling the asset
+```
+
+after the time specified in:
+
+```
+martin_binance/params.py 
+```
+```
+GRID_ONLY_DELAY = 25 * 60  # sec delay before trying to restart GRID_ONLY cycle or exit
+```
+
+the current status is saved, and the program exits. For cyclic restarting, use the script:
+
+```
+.MartinBinance/cli_0_ASLISTUSDT.py
+```
+
+In this script, set the parameters as follows:
+
+```python
+ID_EXCHANGE = 0
+BASE_ASSET = 'USDT'
+ASSETS = ['BTC', 'ETH']
+```
+
+Then start a single scheduler script:
+
+```
+.MartinBinance/cli_0_ASLISTUSDT.py
+```
+
+which cyclically runs scripts for each pair.
 
 ### Recovery after any reason crash, restart etc.
 * Auto for Network failure, exchange timeout etc. 
