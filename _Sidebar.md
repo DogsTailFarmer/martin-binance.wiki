@@ -32,6 +32,7 @@
     * [Save data for external analytics](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#save-data-for-external-analytics)
     * [Consolidated asset valuation](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#consolidated-asset-valuation)
     * [Asset management](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#asset-management)
+    * [Monitoring and convert crypto assets into stable coin](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#monitoring-and-convert-crypto-assets-into-stable-coin)
     * [Recovery after any reason crash, restart etc.](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#recovery-after-any-reason-crash-restart-etc)
 + [Back testing and parameters optimization](https://github.com/DogsTailFarmer/martin-binance/wiki/Back-testing-and-parameters-optimization)
     * [Concept](https://github.com/DogsTailFarmer/martin-binance/wiki/Back-testing-and-parameters-optimization#concept)
