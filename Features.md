@@ -1,3 +1,4 @@
+* From 3.1.4 [Monitoring and convert crypto assets into stable coin](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#monitoring-and-convert-crypto-assets-into-stable-coin)
 * From 3.1.1 Using `Trade Control` settings for delaying the start of `Buy` trading cycles during periods of negative market trends.
 * From 3.0.11 [Maintaining a supply of BNB in sub-account to pay fees](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#maintaining-a-supply-of-bnb-in-a-sub-account-to-pay-fees)
 * From 3.0.11 you can [withdraw and deposit](https://github.com/DogsTailFarmer/martin-binance/wiki/How-it's-work#deposit-and-withdraw-assets-on-active-strategy) assets on active strategy with auto correction depo and initial assets
